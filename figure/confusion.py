@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Plot confusion matrices from the fixed-anchor and MEFlowNet LOSO results."""
-
 from __future__ import annotations
 
 import argparse
@@ -33,10 +30,9 @@ def existing_or_fallback(primary: Path, fallback: Path) -> Path:
 
 
 DEFAULT_FIXED_RESULTS = existing_or_fallback(
-    SCRIPT_DIR / "main_exp" / "10_1" / "svm_results",
-    SCRIPT_DIR / "main_exp" / "svm_results",
+
 )
-DEFAULT_MEFLOWNET_RESULTS = SCRIPT_DIR / "main_exp" / "3_1" / "svm_results"
+DEFAULT_MEFLOWNET_RESULTS = SCRIPT_DIR 
 
 
 def parse_args() -> argparse.Namespace:
@@ -79,7 +75,7 @@ def prediction_csv_path(results_dir: Path, dataset_key: str) -> Path:
 def load_confusion_from_predictions(
     csv_path: Path,
 ) -> tuple[np.ndarray, np.ndarray, set[tuple[str, str]]]:
-    """Return count matrix, row-normalized matrix and evaluated sample keys."""
+
     if not csv_path.is_file():
         raise FileNotFoundError(f"LOSO prediction CSV does not exist: {csv_path}")
 
